@@ -1,0 +1,180 @@
+<!--index.wxml-->
+<view class="page">
+  <!-- 顶部品牌区 -->
+  <view class="brand">
+    <view class="brand_logo">
+      <text class="brand_logo_text">JP</text>
+    </view>
+    <view>
+      <view class="brand_title">JP待办</view>
+      <view class="brand_subtitle">完成目标，收获积分</view>
+    </view>
+  </view>
+
+  <!-- 积分统计卡 -->
+  <view class="summary">
+    <view class="summary_item">
+      <view class="summary_value">{{earnedPoints}}</view>
+      <view class="summary_label">已获得积分</view>
+    </view>
+    <view class="summary_divider"></view>
+    <view class="summary_item">
+      <view class="summary_value summary_pending">{{pendingPoints}}</view>
+      <view class="summary_label">待获得积分</view>
+    </view>
+  </view>
+
+  <!-- 视图切换栏 -->
+  <view class="tabs">
+    <view
+      class="tab {{!showCompleted ? 'tab_active' : ''}}"
+      bindtap="onToggleCompletedView"
+    >
+      <text class="tab_text">待办</text>
+      <text wx:if="{{pendingCount > 0}}" class="tab_badge">{{pendingCount}}</text>
+    </view>
+    <view
+      class="tab {{showCompleted ? 'tab_active' : ''}}"
+      bindtap="onToggleCompletedView"
+    >
+      <text class="tab_text">已完成</text>
+      <text wx:if="{{completedCount > 0}}" class="tab_badge tab_badge_muted">{{completedCount}}</text>
+    </view>
+  </view>
+
+  <!-- 未完成待办列表 -->
+  <view wx:if="{{!showCompleted}}" class="list">
+    <block wx:if="{{pendingCount > 0}}">
+      <view
+        class="todo"
+        wx:for="{{todoList}}"
+        wx:for-item="item"
+        wx:key="id"
+        wx:if="{{!item.completed}}"
+      >
+        <!-- 左侧色条 -->
+        <view class="todo_bar"></view>
+
+        <!-- 完成勾选 -->
+        <view
+          class="checkbox"
+          data-id="{{item.id}}"
+          bindtap="onToggleComplete"
+        ></view>
+
+        <!-- 内容区（点击编辑） -->
+        <view class="todo_main" data-id="{{item.id}}" bindtap="onEditTodo">
+          <view class="todo_title">{{item.title}}</view>
+          <view class="todo_points">+{{item.points}} 积分</view>
+        </view>
+
+        <!-- 删除按钮 -->
+        <view class="todo_delete" data-id="{{item.id}}" catchtap="onDeleteTodo">
+          <text class="todo_delete_icon">×</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 待办空状态 -->
+    <view wx:else class="empty">
+      <view class="empty_illustration">
+        <text class="empty_icon">✓</text>
+      </view>
+      <view class="empty_text">真棒，所有待办都完成了</view>
+      <view class="empty_sub">点击右下角按钮添加新的待办</view>
+    </view>
+  </view>
+
+  <!-- 已完成列表 -->
+  <view wx:else class="list">
+    <block wx:if="{{completedCount > 0}}">
+      <view
+        class="todo todo_done"
+        wx:for="{{todoList}}"
+        wx:for-item="item"
+        wx:key="id"
+        wx:if="{{item.completed}}"
+      >
+        <!-- 左侧色条 -->
+        <view class="todo_bar todo_bar_done"></view>
+
+        <!-- 完成勾选（点击恢复为待办） -->
+        <view
+          class="checkbox checkbox_checked"
+          data-id="{{item.id}}"
+          bindtap="onToggleComplete"
+        >
+          <text class="checkbox_icon">✓</text>
+        </view>
+
+        <!-- 内容区 -->
+        <view class="todo_main" data-id="{{item.id}}" bindtap="onEditTodo">
+          <view class="todo_title">{{item.title}}</view>
+          <view class="todo_points todo_points_done">+{{item.points}} 积分（已获得）</view>
+        </view>
+
+        <!-- 删除按钮 -->
+        <view class="todo_delete" data-id="{{item.id}}" catchtap="onDeleteTodo">
+          <text class="todo_delete_icon">×</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 已完成空状态 -->
+    <view wx:else class="empty">
+      <view class="empty_illustration">
+        <text class="empty_icon">📌</text>
+      </view>
+      <view class="empty_text">还没有完成的事项</view>
+      <view class="empty_sub">去待办列表勾选第一项试试吧</view>
+    </view>
+  </view>
+
+  <!-- 悬浮新建按钮 -->
+  <view class="fab" bindtap="onCreateTodo">
+    <text class="fab_icon">+</text>
+  </view>
+</view>
+
+<!-- 编辑/新建弹窗 -->
+<view wx:if="{{showEditor}}" class="mask" bindtap="onCloseEditor">
+  <view
+    class="modal"
+    style="transform: translateY({{modalOffset}}px)"
+    catchtap="onStopPropagation"
+  >
+    <view class="modal_title">{{editingId ? '编辑待办' : '新建待办'}}</view>
+
+    <view class="form_item">
+      <view class="form_label">待办内容</view>
+      <input
+        class="form_input"
+        type="text"
+        value="{{editorTitle}}"
+        placeholder="请输入待办内容"
+        placeholder-class="placeholder"
+        bindinput="onTitleInput"
+        adjust-position="{{false}}"
+        focus="{{true}}"
+      />
+    </view>
+
+    <view class="form_item">
+      <view class="form_label">完成积分</view>
+      <input
+        class="form_input"
+        type="number"
+        value="{{editorPoints}}"
+        placeholder="请输入积分（默认 1）"
+        placeholder-class="placeholder"
+        bindinput="onPointsInput"
+        adjust-position="{{false}}"
+      />
+    </view>
+
+    <view class="modal_actions">
+      <view class="btn btn_cancel" bindtap="onCloseEditor">取消</view>
+      <view class="btn btn_confirm" bindtap="onSaveTodo">保存</view>
+    </view>
+  </view>
+</view>

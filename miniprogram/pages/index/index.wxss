@@ -1,0 +1,501 @@
+/**index.wxss**/
+
+/* ================== 设计令牌 ================== */
+/* 主色：薄荷绿渐变  #2AB8A6 -> #5BC4B4  (匹配头像) */
+/* 强调：自然绿      #3DDC84           (匹配头像勾选) */
+/* 背景：薄荷淡色    #F0F7F6           (呼应头像底色) */
+/* 文字：墨绿灰      #1A3A38 / #5A8A86 */
+/* 点缀：暖阳橙      #FF8C42           (积分强调色) */
+
+page {
+  background-color: #F0F7F6;
+  padding-bottom: 180rpx;
+}
+
+.page {
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+/* ================== 顶部品牌区 ================== */
+.brand {
+  display: flex;
+  align-items: center;
+  padding: 60rpx 0 36rpx;
+}
+
+.brand_logo {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #2AB8A6, #5BC4B4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  box-shadow: 0 6rpx 16rpx rgba(42, 184, 166, 0.3);
+}
+
+.brand_logo_text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.brand_title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1A3A38;
+  line-height: 1.2;
+}
+
+.brand_subtitle {
+  font-size: 26rpx;
+  color: #5A8A86;
+  margin-top: 6rpx;
+}
+
+/* ================== 积分统计卡 ================== */
+.summary {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #2AB8A6 0%, #5BC4B4 100%);
+  border-radius: 28rpx;
+  padding: 44rpx 36rpx;
+  margin-bottom: 36rpx;
+  box-shadow: 0 12rpx 32rpx rgba(42, 184, 166, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰性圆形（呼应头像的柔和感） */
+.summary::before {
+  content: "";
+  position: absolute;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  top: -60rpx;
+  right: -40rpx;
+}
+
+.summary::after {
+  content: "";
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  bottom: -30rpx;
+  left: -20rpx;
+}
+
+.summary_item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.summary_value {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.summary_pending {
+  color: #ffffff;
+  opacity: 0.92;
+}
+
+.summary_label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 12rpx;
+}
+
+.summary_divider {
+  width: 2rpx;
+  height: 80rpx;
+  background-color: rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+/* ================== 视图切换栏 ================== */
+.tabs {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 0;
+  border-radius: 16rpx;
+  background-color: #ffffff;
+  box-shadow: 0 2rpx 12rpx rgba(26, 58, 56, 0.04);
+  transition: all 0.2s ease;
+}
+
+.tab:active {
+  transform: scale(0.97);
+}
+
+.tab_active {
+  background: linear-gradient(135deg, #2AB8A6 0%, #5BC4B4 100%);
+  box-shadow: 0 4rpx 16rpx rgba(42, 184, 166, 0.25);
+}
+
+.tab_text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #5A8A86;
+}
+
+.tab_active .tab_text {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tab_badge {
+  min-width: 32rpx;
+  padding: 0 10rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+  background-color: #FF8C42;
+  color: #ffffff;
+  font-size: 20rpx;
+  line-height: 32rpx;
+  text-align: center;
+  margin-left: 10rpx;
+  font-weight: 500;
+}
+
+.tab_badge_muted {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.tab:not(.tab_active) .tab_badge {
+  background-color: #FFE2CC;
+  color: #FF8C42;
+}
+
+/* ================== 待办列表 ================== */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.todo {
+  display: flex;
+  align-items: stretch;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 0;
+  box-shadow: 0 4rpx 20rpx rgba(26, 58, 56, 0.06);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 12rpx rgba(26, 58, 56, 0.08);
+}
+
+/* 左侧色条（呼应头像主色） */
+.todo_bar {
+  width: 8rpx;
+  background: linear-gradient(180deg, #2AB8A6, #5BC4B4);
+  flex-shrink: 0;
+}
+
+.todo_done .todo_bar,
+.todo_bar_done {
+  background: linear-gradient(180deg, #3DDC84, #5BC4B4);
+}
+
+/* 已完成卡片整体弱化 */
+.todo_done {
+  background-color: #F7FBFA;
+}
+
+/* 复选框 */
+.checkbox {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  border: 3rpx solid #C8E6E1;
+  margin: 28rpx 24rpx 28rpx 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #F8FCFB;
+  transition: all 0.2s ease;
+}
+
+.checkbox_checked {
+  background-color: #3DDC84;
+  border-color: #3DDC84;
+}
+
+.checkbox_icon {
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+/* 内容区 */
+.todo_main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24rpx 0;
+  overflow: hidden;
+}
+
+.todo_title {
+  font-size: 30rpx;
+  color: #1A3A38;
+  line-height: 1.5;
+  word-break: break-all;
+  font-weight: 500;
+}
+
+.todo_done .todo_title {
+  text-decoration: line-through;
+  color: #9ABAB7;
+  font-weight: 400;
+}
+
+.todo_points {
+  display: inline-flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #FF8C42;
+  margin-top: 10rpx;
+  background-color: #FFF3E8;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  align-self: flex-start;
+  font-weight: 500;
+}
+
+.todo_points_done {
+  color: #3DDC84;
+  background-color: #E6FBF1;
+}
+
+/* 删除按钮 */
+.todo_delete {
+  width: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.todo_delete_icon {
+  font-size: 36rpx;
+  color: #C8E6E1;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.todo_delete:active .todo_delete_icon {
+  color: #E54545;
+}
+
+/* ================== 空状态 ================== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty_illustration {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, #E8F5F3, #F0F7F6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+  box-shadow: inset 0 4rpx 12rpx rgba(42, 184, 166, 0.1);
+}
+
+.empty_icon {
+  font-size: 80rpx;
+  color: #2AB8A6;
+  opacity: 0.6;
+}
+
+.empty_text {
+  font-size: 32rpx;
+  color: #5A8A86;
+  font-weight: 500;
+}
+
+.empty_sub {
+  font-size: 26rpx;
+  color: #9ABAB7;
+  margin-top: 16rpx;
+}
+
+/* ================== 悬浮新建按钮 ================== */
+.fab {
+  position: fixed;
+  right: 48rpx;
+  bottom: 64rpx;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2AB8A6 0%, #5BC4B4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 32rpx rgba(42, 184, 166, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fab:active {
+  transform: scale(0.92);
+  box-shadow: 0 6rpx 20rpx rgba(42, 184, 166, 0.35);
+}
+
+.fab_icon {
+  font-size: 68rpx;
+  color: #ffffff;
+  line-height: 1;
+  font-weight: 300;
+}
+
+/* ================== 弹窗 ================== */
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(26, 58, 56, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(8rpx);
+}
+
+.modal {
+  width: 620rpx;
+  background-color: #ffffff;
+  border-radius: 32rpx;
+  padding: 48rpx 40rpx;
+  box-sizing: border-box;
+  box-shadow: 0 20rpx 60rpx rgba(26, 58, 56, 0.2);
+  animation: modalIn 0.22s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal_title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A3A38;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.form_item {
+  margin-bottom: 32rpx;
+}
+
+.form_label {
+  font-size: 26rpx;
+  color: #5A8A86;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.form_input {
+  width: 100%;
+  height: 88rpx;
+  border: 2rpx solid #E8F2F0;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  font-size: 30rpx;
+  color: #1A3A38;
+  background-color: #F8FCFB;
+  transition: border-color 0.15s ease;
+}
+
+.form_input:focus {
+  border-color: #5BC4B4;
+}
+
+.placeholder {
+  color: #B5D0CD;
+  font-size: 30rpx;
+}
+
+.modal_actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 20rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 92rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.btn_cancel {
+  background-color: #F0F7F6;
+  color: #5A8A86;
+}
+
+.btn_cancel:active {
+  background-color: #E5EFED;
+}
+
+.btn_confirm {
+  background: linear-gradient(135deg, #2AB8A6 0%, #5BC4B4 100%);
+  color: #ffffff;
+  box-shadow: 0 6rpx 16rpx rgba(42, 184, 166, 0.3);
+}
+
+.btn_confirm:active {
+  transform: scale(0.97);
+  box-shadow: 0 3rpx 10rpx rgba(42, 184, 166, 0.25);
+}

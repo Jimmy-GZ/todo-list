@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "backgroundColor": "#F0F7F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F0F7F6",
+    "navigationBarTitleText": "JP待办",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
